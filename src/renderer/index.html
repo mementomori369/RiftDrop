@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="cyan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>RiftDrop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Titlebar -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar-left">
+      <div class="brand">
+        <span class="brand-dot" id="engineDot" title="エンジン状態"></span>
+        <span class="brand-name">RIFT<span>DROP</span></span>
+      </div>
+      <div class="resolving-pill hidden" id="resolvingPill">
+        <span class="spinner"></span>
+        <span id="resolvingText">解析中...</span>
+      </div>
+    </div>
+
+    <div class="titlebar-center">
+      <div class="theme-dots" id="themeDots" title="蛍光キーカラー切替">
+        <button class="theme-dot active" data-theme-pick="cyan" style="--dot:#00F0FF" aria-label="Cyber Cyan"></button>
+        <button class="theme-dot" data-theme-pick="lime" style="--dot:#CCFF00" aria-label="Acid Lime"></button>
+        <button class="theme-dot" data-theme-pick="magenta" style="--dot:#FF2A85" aria-label="Laser Magenta"></button>
+        <button class="theme-dot" data-theme-pick="violet" style="--dot:#B026FF" aria-label="Hyper Violet"></button>
+        <button class="theme-dot" data-theme-pick="amber" style="--dot:#FFAE00" aria-label="Solar Amber"></button>
+      </div>
+    </div>
+
+    <div class="titlebar-right">
+      <button class="icon-btn" id="btnClipboardToggle" title="クリップボード監視 (OFF)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="2" width="8" height="4" rx="1"/>
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnOpenFolder" title="保存先フォルダを開く">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnOpenSettings" title="設定">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <!-- Windows custom window controls -->
+      <div class="win-controls hidden" id="winControls">
+        <button class="win-btn" id="btnWinMin" aria-label="最小化">&#x2013;</button>
+        <button class="win-btn" id="btnWinMax" aria-label="最大化">&#x25A1;</button>
+        <button class="win-btn win-close" id="btnWinClose" aria-label="閉じる">&#x2715;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Engine Setup / Update Banner (auto-hidden when ready) -->
+  <div class="engine-banner hidden" id="engineBanner">
+    <div class="engine-banner-top">
+      <span id="engineBannerText">エンジンを準備中...</span>
+      <span id="engineBannerPct">0%</span>
+    </div>
+    <div class="engine-bar-track">
+      <div class="engine-bar-fill" id="engineBannerBar"></div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Input Deck -->
+    <section class="input-deck">
+      <div class="url-row">
+        <div class="url-input-wrap">
+          <svg class="url-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <input
+            type="text"
+            id="urlInput"
+            class="url-input"
+            placeholder="動画・プレイリスト・チャンネルのURLを貼り付け（複数URLも可）"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="paste-inline-btn" id="btnPaste" title="クリップボードから貼り付けて追加">貼り付け</button>
+        </div>
+        <button class="btn-primary" id="btnAdd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>キュー追加</span>
+        </button>
+      </div>
+
+      <div class="quick-bar">
+        <div class="quick-group">
+          <span class="quick-label">出力</span>
+          <div class="pill-group" id="formatPills">
+            <button class="pill active" data-format="original">Original</button>
+            <button class="pill" data-format="mp4">MP4</button>
+            <button class="pill" data-format="mp3">MP3</button>
+            <button class="pill" data-format="wav">WAV</button>
+            <button class="pill" data-format="flac">FLAC</button>
+            <button class="pill" data-format="m4a">M4A</button>
+          </div>
+        </div>
+
+        <div class="quick-group" id="resGroup">
+          <span class="quick-label">画質</span>
+          <div class="pill-group" id="resPills">
+            <button class="pill active" data-res="best">Best</button>
+            <button class="pill" data-res="2160">4K</button>
+            <button class="pill" data-res="1440">1440p</button>
+            <button class="pill" data-res="1080">1080p</button>
+            <button class="pill" data-res="720">720p</button>
+          </div>
+        </div>
+
+        <div class="quick-group hidden" id="bitrateGroup">
+          <span class="quick-label">音質</span>
+          <div class="pill-group" id="bitratePills">
+            <button class="pill active" data-bitrate="320K">320k</button>
+            <button class="pill" data-bitrate="256K">256k</button>
+            <button class="pill" data-bitrate="192K">192k</button>
+            <button class="pill" data-bitrate="128K">128k</button>
+          </div>
+        </div>
+
+        <button class="concurrent-chip" id="concurrentChip" title="同時ダウンロード数を変更">
+          同時 <strong id="concurrentChipVal">5</strong>
+        </button>
+      </div>
+    </section>
+
+    <!-- Queue Control Strip -->
+    <section class="queue-toolbar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">すべて <span class="count" id="cntAll">0</span></button>
+        <button class="filter-tab" data-filter="active">進行・待機 <span class="count" id="cntActive">0</span></button>
+        <button class="filter-tab" data-filter="done">完了 <span class="count" id="cntDone">0</span></button>
+        <button class="filter-tab" data-filter="error">失敗 <span class="count" id="cntError">0</span></button>
+      </div>
+
+      <div class="queue-actions">
+        <button class="ghost-btn" id="btnGlobalPause" title="全体のダウンロードを一時停止 / 再開">
+          <span id="globalPauseLabel">一時停止</span>
+        </button>
+        <button class="ghost-btn hidden" id="btnRetryFailed">失敗リトライ</button>
+        <button class="ghost-btn" id="btnClearDone">完了クリア</button>
+        <button class="ghost-btn danger" id="btnClearAll">全削除</button>
+      </div>
+    </section>
+
+    <!-- Virtual Scrolled Queue List -->
+    <section class="queue-viewport" id="queueViewport">
+      <div class="queue-empty" id="queueEmpty">
+        <div class="empty-glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <p class="empty-title">キューは空です</p>
+        <p class="empty-sub">URLを貼り付けると即座にダウンロードが始まります。チャンネルやプレイリストの一括取得にも対応しています。</p>
+      </div>
+      <div class="virtual-spacer" id="virtualSpacer">
+        <div class="virtual-content" id="virtualContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>設定</h2>
+      <button class="icon-btn" id="btnCloseSettings" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" id="drawerTabs">
+      <button class="drawer-tab active" data-tab="general">基本</button>
+      <button class="drawer-tab" data-tab="quality">品質・整理</button>
+      <button class="drawer-tab" data-tab="engine">エンジン・詳細</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1: General -->
+      <div class="tab-panel active" data-panel="general">
+        <div class="setting-block">
+          <label class="setting-label">保存先フォルダ</label>
+          <div class="dir-row">
+            <input type="text" id="setDownloadDir" class="text-input" readonly />
+            <button class="btn-secondary" id="btnBrowseDir">変更</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-row-between">
+            <label class="setting-label">同時ダウンロード数</label>
+            <span class="accent-val" id="setConcurrentVal">5</span>
+          </div>
+          <input type="range" id="setMaxConcurrent" class="range-input" min="1" max="10" step="1" value="5" />
+          <div class="range-marks"><span>1</span><span>5 (標準)</span><span>10</span></div>
+        </div>
+
+        <div class="setting-block">
+          <label class="setting-label">蛍光キーカラー</label>
+          <div class="theme-cards" id="themeCards">
+            <button class="theme-card" data-theme-pick="cyan"><span class="swatch" style="--c:#00F0FF"></span>Cyber Cyan</button>
+            <button class="theme-card" data-theme-pick="lime"><span class="swatch" style="--c:#CCFF00"></span>Acid Lime</button>
+            <button class="theme-card" data-theme-pick="magenta"><span class="swatch" style="--c:#FF2A85"></span>Laser Magenta</button>
+            <button class="theme-card" data-theme-pick="violet"><span class="swatch" style="--c:#B026FF"></span>Hyper Violet</button>
+            <button class="theme-card" data-theme-pick="amber"><span class="swatch" style="--c:#FFAE00"></span>Solar Amber</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <label class="setting-label">プレイリスト付きURLの扱い</label>
+          <select id="setPlaylistBehavior" class="select-input">
+            <option value="ask">毎回確認する（単一 or プレイリスト）</option>
+            <option value="single">常にその動画のみ</option>
+            <option value="playlist">常にプレイリスト全体</option>
+          </select>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">追加時に自動でダウンロード開始</div>
+            <div class="toggle-desc">OFFにすると手動で開始するまで待機します</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setAutoStart" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">クリップボードURL監視</div>
+            <div class="toggle-desc">コピーした動画URLを自動検知します</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setClipboardMonitor" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">検知URLをそのまま自動追加</div>
+            <div class="toggle-desc">監視ON時、入力欄に貼るだけでなく即キュー投入</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setClipboardAutoAdd" /><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Tab 2: Quality & Organize -->
+      <div class="tab-panel" data-panel="quality">
+        <div class="setting-block">
+          <label class="setting-label">MP3 既定ビットレート</label>
+          <select id="setAudioBitrate" class="select-input">
+            <option value="320K">320 kbps（最高音質）</option>
+            <option value="256K">256 kbps</option>
+            <option value="192K">192 kbps</option>
+            <option value="128K">128 kbps</option>
+          </select>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">自動サブフォルダ整理</div>
+            <div class="toggle-desc">プレイリスト・チャンネル名でフォルダ分け</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setAutoSubfolder" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">重複スキップ（差分ダウンロード）</div>
+            <div class="toggle-desc">取得済みIDを記録し、新着動画だけを落とします</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setSkipDuplicates" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-block">
+          <button class="btn-secondary full-width" id="btnClearArchive">重複スキップ履歴をリセット</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">メタデータ埋め込み</div>
+            <div class="toggle-desc">タイトル・チャンネル名・公開日などを記録</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setEmbedMetadata" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">サムネイル埋め込み</div>
+            <div class="toggle-desc">MP3/MP4等にアートワークを自動適用（WAV除く）</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setEmbedThumbnail" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">チャプター埋め込み</div>
+            <div class="toggle-desc">動画内のチャプター区切りを保持</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setEmbedChapters" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">字幕埋め込み（日本語 / 英語）</div>
+            <div class="toggle-desc">動画ファイル内に字幕トラックを同梱</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setEmbedSubs" /><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <!-- Tab 3: Engine & Advanced -->
+      <div class="tab-panel" data-panel="engine">
+        <div class="engine-card">
+          <div class="engine-stat-row">
+            <span>yt-dlp コア</span>
+            <strong id="statYtdlp">確認中...</strong>
+          </div>
+          <div class="engine-stat-row">
+            <span>Deno (JSランタイム)</span>
+            <strong id="statDeno">確認中...</strong>
+          </div>
+          <div class="engine-stat-row">
+            <span>FFmpeg (結合・変換)</span>
+            <strong id="statFfmpeg">確認中...</strong>
+          </div>
+          <div class="setting-block" style="margin-top:12px;margin-bottom:10px;">
+            <label class="setting-label">yt-dlp 更新チャンネル</label>
+            <select id="setYtdlpChannel" class="select-input">
+              <option value="nightly">Nightly（推奨・仕様変更に最速対応）</option>
+              <option value="stable">Stable（安定版）</option>
+            </select>
+          </div>
+          <button class="btn-primary full-width" id="btnUpdateEngine">エンジンを最新に更新</button>
+        </div>
+
+        <div class="setting-block">
+          <label class="setting-label">ダウンロード速度上限</label>
+          <select id="setSpeedLimit" class="select-input">
+            <option value="0">無制限（フルスピード）</option>
+            <option value="5M">5 MB/s</option>
+            <option value="10M">10 MB/s</option>
+            <option value="20M">20 MB/s</option>
+            <option value="50M">50 MB/s</option>
+          </select>
+        </div>
+
+        <div class="setting-toggle-row">
+          <div>
+            <div class="toggle-title">ダウンロード中のスリープ防止</div>
+            <div class="toggle-desc">実行中のみPCのスリープを抑制します</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="setPreventSleep" /><span class="slider"></span></label>
+        </div>
+
+        <div class="setting-block">
+          <label class="setting-label">ブラウザ Cookie 連携（任意）</label>
+          <select id="setCookiesBrowser" class="select-input">
+            <option value="none">使用しない（標準）</option>
+            <option value="chrome">Google Chrome</option>
+            <option value="brave">Brave</option>
+            <option value="edge">Microsoft Edge</option>
+            <option value="firefox">Firefox</option>
+            <option value="safari">Safari (macOS)</option>
+          </select>
+          <p class="field-hint">年齢制限やログイン必須の動画が必要な場合のみ選択してください。</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Playlist vs Single Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="playlistModal">
+    <div class="modal-card">
+      <h3>プレイリストURLを検出</h3>
+      <p class="modal-desc">このリンクにはプレイリスト情報が含まれています。どちらの方法でキューに追加しますか？</p>
+      <div class="modal-url" id="modalUrlPreview"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnModalCancel">キャンセル</button>
+        <button class="btn-secondary accent-outline" id="btnModalSingle">この動画のみ</button>
+        <button class="btn-primary" id="btnModalPlaylist">プレイリスト全体</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
