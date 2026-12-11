@@ -1,0 +1,466 @@
+(() => {
+  'use strict';
+
+  const DICT = {
+    ja: {
+      // Titlebar
+      'engine.statusTitle': 'エンジン状態',
+      'engine.ready': '準備完了 (yt-dlp {ver})',
+      'engine.notReady': 'エンジン未準備',
+      'resolving.default': '解析中...',
+      'theme.switcherTitle': '蛍光キーカラー切替（10色）',
+      'lang.switcherTitle': '言語切替 (日本語 / English)',
+      'font.switcherTitle': '文字サイズ切替',
+      'font.sm': '小',
+      'font.md': '中',
+      'font.lg': '大',
+      'font.xl': '特大',
+      'clipboard.titleOn': 'クリップボード監視 (ON)',
+      'clipboard.titleOff': 'クリップボード監視 (OFF)',
+      'folder.openTitle': '保存先フォルダを開く',
+      'settings.openTitle': '設定',
+      'win.min': '最小化',
+      'win.max': '最大化',
+      'win.close': '閉じる',
+
+      // Engine Banner
+      'engine.preparing': 'エンジンを準備中...',
+
+      // Input Deck
+      'input.placeholder': 'URLを貼り付け、または空のまま「キュー追加」でクリップボードから自動投入',
+      'input.pasteBtn': 'ダウンロード',
+      'input.pasteTitle': 'クリップボードのリンクを貼り付けてダウンロード開始',
+      'input.addBtn': 'キュー追加',
+      'saveDir.label': '保存先',
+      'saveDir.loading': '読み込み中...',
+      'saveDir.openTitle': 'クリックで保存先フォルダを開く',
+      'saveDir.changeBtn': 'フォルダ変更',
+      'saveDir.changeTitle': '保存先フォルダを変更',
+      'quick.output': '出力',
+      'quick.fmtOriginal': 'オリジナル',
+      'badge.original': 'オリジナル',
+      'quick.mp4Compat': 'MP4互換',
+      'quick.quality': '画質',
+      'quick.resOriginal': 'オリジナル',
+      'quick.audioQuality': '音質',
+      'quick.concurrent': '同時',
+      'quick.concurrentTitle': '同時ダウンロード数を変更',
+
+      // Queue Toolbar
+      'filter.all': 'すべて',
+      'filter.active': '進行・待機',
+      'filter.done': '完了',
+      'filter.error': '失敗',
+      'queue.pauseAllTitle': '全体のダウンロードを一時停止 / 再開',
+      'queue.pause': '一時停止',
+      'queue.resumeAll': 'すべて再開',
+      'queue.retryFailed': '失敗リトライ',
+      'queue.clearDone': '完了クリア',
+      'queue.clearAll': '全削除',
+
+      // Empty State
+      'empty.title': 'キューは空です',
+      'empty.sub': 'リンクをコピーして「キュー追加」を押すか、URL・テキストファイルをここへドラッグ＆ドロップしてください。',
+
+      // Queue Row Actions & Status
+      'row.openFile': 'ファイルを表示',
+      'row.pause': '一時停止',
+      'row.resume': '再開 / リトライ',
+      'row.moveTop': '先頭に移動',
+      'row.remove': '削除',
+      'status.queued': '待機中',
+      'status.connecting': '接続中...',
+      'status.downloading': 'ダウンロード中',
+      'status.merging': '結合・変換中...',
+      'status.postprocess': '後処理・結合中...',
+      'status.paused': '一時停止中',
+      'status.skipped': '重複スキップ済み',
+      'status.done': '完了',
+      'status.error': '失敗',
+      'status.spawnError': '起動エラー',
+
+      // Settings Drawer
+      'settings.title': '設定',
+      'settings.close': '閉じる',
+      'tab.general': '基本',
+      'tab.quality': '品質・整理',
+      'tab.engine': 'エンジン・詳細',
+
+      'set.language': '表示言語 / Language',
+      'set.downloadDir': '保存先フォルダ（いつでも変更可能）',
+      'set.browse': '変更',
+      'set.maxConcurrent': '同時ダウンロード数',
+      'set.concurrentMid': '5 (標準)',
+      'set.themeColor': '蛍光キーカラー（10バリエーション）',
+      'set.playlistBehavior': 'プレイリスト付きURLの扱い',
+      'opt.playlistAsk': '毎回確認する（単一 or プレイリスト）',
+      'opt.playlistSingle': '常にその動画のみ',
+      'opt.playlistAll': '常にプレイリスト全体',
+      'set.autoStartTitle': '追加時に自動でダウンロード開始',
+      'set.autoStartDesc': 'OFFにすると手動で開始するまで待機します',
+      'set.clipMonTitle': 'クリップボードURL監視',
+      'set.clipMonDesc': 'コピーした動画URLを自動検知します',
+      'set.clipAutoTitle': '検知URLをそのまま自動追加',
+      'set.clipAutoDesc': '監視ON時、入力欄に貼るだけでなく即キュー投入',
+      'set.trayTitle': 'メニューバー / トレイに常駐',
+      'set.trayDesc': 'ウィンドウを閉じてもアイコンから即呼び出せます',
+      'set.notifyTitle': 'キュー完了時にデスクトップ通知',
+      'set.notifyDesc': 'すべてのダウンロード終了時にミニマル通知を表示',
+      'set.soundTitle': 'キュー完了時にサウンド再生',
+      'set.soundDesc': '完了を控えめなネオンチャイムでお知らせ',
+      'set.soundTest': '試聴',
+      'set.soundTestTitle': '完了サウンドを試聴',
+
+      'set.mp3Bitrate': 'MP3 既定ビットレート',
+      'opt.bitrate320': '320 kbps（最高音質）',
+      'set.subfolderTitle': '自動サブフォルダ整理',
+      'set.subfolderDesc': 'プレイリスト・チャンネル名でフォルダ分け',
+      'set.skipDupTitle': '重複スキップ（差分ダウンロード）',
+      'set.skipDupDesc': '取得済みIDを記録し、新着動画だけを落とします',
+      'set.clearArchive': '重複スキップ履歴をリセット',
+      'set.metaTitle': 'メタデータ埋め込み',
+      'set.metaDesc': 'タイトル・チャンネル名・公開日などを記録',
+      'set.thumbTitle': 'サムネイル埋め込み',
+      'set.thumbDesc': 'MP3/MP4等にアートワークを自動適用（WAV除く）',
+      'set.chapTitle': 'チャプター埋め込み',
+      'set.chapDesc': '動画内のチャプター区切りを保持',
+      'set.subTitle': '字幕埋め込み（日本語 / 英語）',
+      'set.subDesc': '動画ファイル内に字幕トラックを同梱',
+
+      'engine.ytdlpLabel': 'yt-dlp コア',
+      'engine.denoLabel': 'Deno (JSランタイム)',
+      'engine.ffmpegLabel': 'FFmpeg (結合・変換)',
+      'engine.checking': '確認中...',
+      'engine.installed': '導入済み',
+      'engine.notInstalled': '未導入',
+      'engine.bundledOk': '同梱済み (OK)',
+      'engine.notFound': '未検出',
+      'engine.channelLabel': 'yt-dlp 更新チャンネル',
+      'opt.chNightly': 'Nightly（推奨・仕様変更に最速対応）',
+      'opt.chStable': 'Stable（安定版）',
+      'engine.updateBtn': 'エンジンを最新に更新',
+      'set.speedLimit': 'ダウンロード速度上限',
+      'opt.speedUnlimited': '無制限（フルスピード）',
+      'set.sleepTitle': 'ダウンロード中のスリープ防止',
+      'set.sleepDesc': '実行中のみPCのスリープを抑制します',
+      'set.cookiesLabel': 'ブラウザ Cookie 連携（任意）',
+      'opt.cookiesNone': '使用しない（標準）',
+      'set.cookiesHint': '年齢制限やログイン必須の動画が必要な場合のみ選択してください。',
+
+      // Playlist Modal
+      'modal.playlistTitle': 'プレイリストURLを検出',
+      'modal.playlistDesc': 'このリンクにはプレイリスト情報が含まれています。どちらの方法でキューに追加しますか？',
+      'modal.cancel': 'キャンセル',
+      'modal.single': 'この動画のみ',
+      'modal.playlist': 'プレイリスト全体',
+
+      // Cyber Alert & Drop Overlay
+      'alert.invalidUrl': '有効なURLリンクではありません（http:// または https:// で始まるリンクをコピーしてください）',
+      'alert.emptyClipboard': 'クリップボードが空です。動画のリンクをコピーしてから押してください',
+      'alert.dropNoUrl': 'ドロップされた内容からURLを検出できませんでした',
+      'drop.title': 'リンクまたはURLリストをここにドロップ',
+      'drop.sub': 'ブラウザのURL・動画リンク・.txt / .webloc ファイルをそのままキューへ追加します',
+
+      // Toasts
+      'toast.dirChanged': '保存先フォルダを変更しました',
+      'toast.clipMonChanged': 'クリップボード監視を {state} にしました',
+      'toast.addFailed': '追加に失敗しました',
+      'toast.addedCount': '{count}件をキューに追加しました',
+      'toast.archiveCleared': '重複スキップ履歴をリセットしました',
+      'toast.engineUpdated': 'エンジンを最新バージョンに更新しました',
+      'toast.engineUpdateFailed': '更新に失敗しました',
+      'toast.clipAutoAdded': 'クリップボードのURLを自動追加しました',
+      'toast.clipDetected': 'クリップボードからURLを検知しました',
+      'toast.allDone': 'すべてのダウンロードが完了しました（{ok}件）',
+      'toast.allDonePartial': 'キュー完了（成功 {ok}件 / 失敗 {fail}件）',
+      'toast.langSwitched': '表示言語を日本語に切り替えました',
+    },
+
+    en: {
+      // Titlebar
+      'engine.statusTitle': 'Engine Status',
+      'engine.ready': 'Ready (yt-dlp {ver})',
+      'engine.notReady': 'Engine Not Ready',
+      'resolving.default': 'Resolving...',
+      'theme.switcherTitle': 'Neon Accent Color (10 Themes)',
+      'lang.switcherTitle': 'Switch Language (Japanese / English)',
+      'font.switcherTitle': 'Font Size',
+      'font.sm': 'S',
+      'font.md': 'M',
+      'font.lg': 'L',
+      'font.xl': 'XL',
+      'clipboard.titleOn': 'Clipboard Monitor (ON)',
+      'clipboard.titleOff': 'Clipboard Monitor (OFF)',
+      'folder.openTitle': 'Open Download Folder',
+      'settings.openTitle': 'Settings',
+      'win.min': 'Minimize',
+      'win.max': 'Maximize',
+      'win.close': 'Close',
+
+      // Engine Banner
+      'engine.preparing': 'Preparing engine...',
+
+      // Input Deck
+      'input.placeholder': 'Paste a URL, or press "Add to Queue" empty to auto-paste from clipboard',
+      'input.pasteBtn': 'Download',
+      'input.pasteTitle': 'Paste clipboard link and start downloading',
+      'input.addBtn': 'Add Queue',
+      'saveDir.label': 'Save To',
+      'saveDir.loading': 'Loading...',
+      'saveDir.openTitle': 'Click to open download folder',
+      'saveDir.changeBtn': 'Change',
+      'saveDir.changeTitle': 'Change download folder',
+      'quick.output': 'Format',
+      'quick.fmtOriginal': 'Original',
+      'badge.original': 'ORIGINAL',
+      'quick.mp4Compat': 'MP4 Compat',
+      'quick.quality': 'Quality',
+      'quick.resOriginal': 'Original',
+      'quick.audioQuality': 'Bitrate',
+      'quick.concurrent': 'Parallel',
+      'quick.concurrentTitle': 'Change concurrent downloads',
+
+      // Queue Toolbar
+      'filter.all': 'All',
+      'filter.active': 'Active',
+      'filter.done': 'Done',
+      'filter.error': 'Failed',
+      'queue.pauseAllTitle': 'Pause / Resume all downloads',
+      'queue.pause': 'Pause',
+      'queue.resumeAll': 'Resume All',
+      'queue.retryFailed': 'Retry Failed',
+      'queue.clearDone': 'Clear Done',
+      'queue.clearAll': 'Clear All',
+
+      // Empty State
+      'empty.title': 'Queue is Empty',
+      'empty.sub': 'Copy a link and hit "Add Queue", or drag & drop URLs / text files anywhere here.',
+
+      // Queue Row Actions & Status
+      'row.openFile': 'Reveal in Folder',
+      'row.pause': 'Pause',
+      'row.resume': 'Resume / Retry',
+      'row.moveTop': 'Move to Top',
+      'row.remove': 'Remove',
+      'status.queued': 'Queued',
+      'status.connecting': 'Connecting...',
+      'status.downloading': 'Downloading',
+      'status.merging': 'Merging / Converting...',
+      'status.postprocess': 'Post-processing...',
+      'status.paused': 'Paused',
+      'status.skipped': 'Skipped (Duplicate)',
+      'status.done': 'Completed',
+      'status.error': 'Failed',
+      'status.spawnError': 'Launch Error',
+
+      // Settings Drawer
+      'settings.title': 'Settings',
+      'settings.close': 'Close',
+      'tab.general': 'General',
+      'tab.quality': 'Quality',
+      'tab.engine': 'Engine',
+
+      'set.language': 'Language / 表示言語',
+      'set.downloadDir': 'Download Folder (Changeable Anytime)',
+      'set.browse': 'Browse',
+      'set.maxConcurrent': 'Max Concurrent Downloads',
+      'set.concurrentMid': '5 (Default)',
+      'set.themeColor': 'Neon Key Color (10 Variations)',
+      'set.playlistBehavior': 'Playlist URL Behavior',
+      'opt.playlistAsk': 'Ask every time (Single or Playlist)',
+      'opt.playlistSingle': 'Always download single video',
+      'opt.playlistAll': 'Always download entire playlist',
+      'set.autoStartTitle': 'Auto-start downloads when added',
+      'set.autoStartDesc': 'If OFF, items wait until manually resumed',
+      'set.clipMonTitle': 'Clipboard URL Monitor',
+      'set.clipMonDesc': 'Automatically detect copied video URLs',
+      'set.clipAutoTitle': 'Auto-queue detected URLs',
+      'set.clipAutoDesc': 'Immediately add detected links to the queue',
+      'set.trayTitle': 'Keep in Menu Bar / System Tray',
+      'set.trayDesc': 'Stay accessible from the icon even when closed',
+      'set.notifyTitle': 'Desktop Notification on Completion',
+      'set.notifyDesc': 'Show a minimal alert when the queue finishes',
+      'set.soundTitle': 'Play Chime on Completion',
+      'set.soundDesc': 'Play a subtle neon glass chime when all done',
+      'set.soundTest': 'Preview',
+      'set.soundTestTitle': 'Preview completion chime',
+
+      'set.mp3Bitrate': 'Default MP3 Bitrate',
+      'opt.bitrate320': '320 kbps (Highest)',
+      'set.subfolderTitle': 'Auto Subfolder Organization',
+      'set.subfolderDesc': 'Group files by playlist or channel name',
+      'set.skipDupTitle': 'Skip Duplicates (Incremental Sync)',
+      'set.skipDupDesc': 'Track downloaded IDs and fetch only new videos',
+      'set.clearArchive': 'Reset Duplicate Skip History',
+      'set.metaTitle': 'Embed Metadata',
+      'set.metaDesc': 'Save title, uploader, and upload date tags',
+      'set.thumbTitle': 'Embed Thumbnail',
+      'set.thumbDesc': 'Attach cover art to MP3/MP4 (except WAV)',
+      'set.chapTitle': 'Embed Chapters',
+      'set.chapDesc': 'Preserve video chapter markers',
+      'set.subTitle': 'Embed Subtitles (JA / EN)',
+      'set.subDesc': 'Mux subtitle tracks inside video files',
+
+      'engine.ytdlpLabel': 'yt-dlp Core',
+      'engine.denoLabel': 'Deno (JS Runtime)',
+      'engine.ffmpegLabel': 'FFmpeg (Mux / Convert)',
+      'engine.checking': 'Checking...',
+      'engine.installed': 'Installed',
+      'engine.notInstalled': 'Not Installed',
+      'engine.bundledOk': 'Bundled (OK)',
+      'engine.notFound': 'Missing',
+      'engine.channelLabel': 'yt-dlp Update Channel',
+      'opt.chNightly': 'Nightly (Recommended · Fastest fixes)',
+      'opt.chStable': 'Stable',
+      'engine.updateBtn': 'Update Engine Now',
+      'set.speedLimit': 'Download Speed Limit',
+      'opt.speedUnlimited': 'Unlimited (Full Speed)',
+      'set.sleepTitle': 'Prevent Sleep While Downloading',
+      'set.sleepDesc': 'Keep system awake only during active transfers',
+      'set.cookiesLabel': 'Browser Cookies (Optional)',
+      'opt.cookiesNone': 'Disabled (Default)',
+      'set.cookiesHint': 'Enable only for age-restricted or login-required videos.',
+
+      // Playlist Modal
+      'modal.playlistTitle': 'Playlist URL Detected',
+      'modal.playlistDesc': 'This link contains playlist data. How would you like to add it to the queue?',
+      'modal.cancel': 'Cancel',
+      'modal.single': 'This Video Only',
+      'modal.playlist': 'Entire Playlist',
+
+      // Cyber Alert & Drop Overlay
+      'alert.invalidUrl': 'Not a valid URL link (please copy a link starting with http:// or https://)',
+      'alert.emptyClipboard': 'Clipboard is empty. Copy a video link first and try again.',
+      'alert.dropNoUrl': 'No valid URL detected in the dropped item.',
+      'drop.title': 'Drop Link or URL List Here',
+      'drop.sub': 'Drop browser URLs, video links, or .txt / .webloc files to queue instantly.',
+
+      // Toasts
+      'toast.dirChanged': 'Download folder updated',
+      'toast.clipMonChanged': 'Clipboard monitor turned {state}',
+      'toast.addFailed': 'Failed to add item',
+      'toast.addedCount': 'Added {count} item(s) to queue',
+      'toast.archiveCleared': 'Duplicate skip history reset',
+      'toast.engineUpdated': 'Engine updated to latest version',
+      'toast.engineUpdateFailed': 'Engine update failed',
+      'toast.clipAutoAdded': 'Clipboard URL auto-added to queue',
+      'toast.clipDetected': 'Video URL detected from clipboard',
+      'toast.allDone': 'All downloads completed ({ok} item(s))',
+      'toast.allDonePartial': 'Queue finished ({ok} done / {fail} failed)',
+      'toast.langSwitched': 'Switched language to English',
+    },
+  };
+
+  let currentLang = 'ja';
+
+  function setLang(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ja';
+    document.documentElement.lang = currentLang;
+    document.documentElement.setAttribute('data-lang', currentLang);
+    return currentLang;
+  }
+
+  function getLang() {
+    return currentLang;
+  }
+
+  function t(key, vars) {
+    const table = DICT[currentLang] || DICT.ja;
+    let str = (key in table) ? table[key] : (DICT.ja[key] || key);
+    if (vars) {
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
+      }
+    }
+    return str;
+  }
+
+  function translateDynamicStatus(rawText, status) {
+    if (currentLang === 'ja') {
+      return rawText || DICT.ja['status.queued'];
+    }
+    const text = String(rawText || '').trim();
+    if (!text) return t('status.queued');
+
+    const directMap = {
+      '待機中': 'status.queued',
+      '接続中...': 'status.connecting',
+      'ダウンロード中': 'status.downloading',
+      '結合・変換中...': 'status.merging',
+      '後処理・結合中...': 'status.postprocess',
+      '一時停止中': 'status.paused',
+      '重複スキップ済み': 'status.skipped',
+      '完了': 'status.done',
+      '失敗': 'status.error',
+      '起動エラー': 'status.spawnError',
+    };
+    if (directMap[text]) return t(directMap[text]);
+
+    const retryMatch = text.match(/リトライ待機\s*\((\d+\/\d+)\)/);
+    if (retryMatch) return `Retrying (${retryMatch[1]})...`;
+
+    if (status && directMap[status]) return t(directMap[status]);
+    return text;
+  }
+
+  function translateEngineText(rawText) {
+    if (currentLang === 'ja') return rawText || t('engine.preparing');
+    const text = String(rawText || '');
+    if (!text) return t('engine.preparing');
+    if (text.includes('エンジン準備完了')) return 'Engine ready';
+    if (text.includes('Deno を展開中')) return 'Extracting Deno runtime...';
+    if (text.includes('Deno ランタイムをダウンロード中')) {
+      const m = text.match(/(\d+%)/);
+      return `Downloading Deno runtime... ${m ? m[1] : ''}`.trim();
+    }
+    if (text.includes('Deno JSランタイムを取得中')) return 'Fetching Deno JS runtime...';
+    if (text.includes('yt-dlp') && text.includes('ダウンロード中')) {
+      const m = text.match(/yt-dlp \(([^)]+)\).*?(\d+%)/);
+      if (m) return `Downloading yt-dlp (${m[1]})... ${m[2]}`;
+      return 'Downloading yt-dlp...';
+    }
+    if (text.includes('yt-dlp') && text.includes('取得中')) {
+      const m = text.match(/yt-dlp \(([^)]+)\)/);
+      return `Fetching yt-dlp${m ? ` (${m[1]})` : ''}...`;
+    }
+    if (text.startsWith('エラー:')) return text.replace('エラー:', 'Error:');
+    return text;
+  }
+
+  function translateResolvingText(rawText) {
+    if (currentLang === 'ja') return rawText || t('resolving.default');
+    const text = String(rawText || '');
+    if (text.includes('リスト / チャンネルを解析中')) return 'Resolving playlist / channel...';
+    return text || t('resolving.default');
+  }
+
+  function applyDomTranslations() {
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (key) node.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+      const key = node.getAttribute('data-i18n-placeholder');
+      if (key) node.setAttribute('placeholder', t(key));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((node) => {
+      const key = node.getAttribute('data-i18n-title');
+      if (key) node.setAttribute('title', t(key));
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
+      const key = node.getAttribute('data-i18n-aria');
+      if (key) node.setAttribute('aria-label', t(key));
+    });
+  }
+
+  window.RiftI18n = {
+    DICT,
+    setLang,
+    getLang,
+    t,
+    translateDynamicStatus,
+    translateEngineText,
+    translateResolvingText,
+    applyDomTranslations,
+  };
+})();
