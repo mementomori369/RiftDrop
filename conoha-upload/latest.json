@@ -1,0 +1,11 @@
+{
+  "version": "1.4.1",
+  "releaseDate": "2026-12-16",
+  "notes": "起動時構文エラー修正（ロゴ表示・更新ボタン正常化）、タイトルバーFlex崩れ防止",
+  "notesEn": "Fixed startup syntax error (restored logo layout & update button), hardened titlebar flex layout",
+  "downloads": {
+    "mac-arm64": "https://arayashiki.link/riftdrop/RiftDrop-v1.4.1-mac-arm64.dmg",
+    "mac-x64": "https://arayashiki.link/riftdrop/RiftDrop-v1.4.1-mac-x64.dmg",
+    "win-x64": "https://arayashiki.link/riftdrop/RiftDrop-v1.4.1-win-x64.zip"
+  }
+}
