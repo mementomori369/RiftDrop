@@ -1,0 +1,11 @@
+{
+  "version": "1.5.0",
+  "releaseDate": "2026-12-18",
+  "notes": "ConoHa/GitHubハイブリッド自動更新、定期バックグラウンドチェック、更新確認ポップアップモーダル対応",
+  "notesEn": "Hybrid ConoHa & GitHub auto-updater, periodic background checks, and interactive update confirmation modal",
+  "downloads": {
+    "mac-arm64": "RiftDrop-v1.5.0-mac-arm64.dmg",
+    "mac-x64": "RiftDrop-v1.5.0-mac-x64.dmg",
+    "win-x64": "RiftDrop-v1.5.0-win-x64.zip"
+  }
+}
