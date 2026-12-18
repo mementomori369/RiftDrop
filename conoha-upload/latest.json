@@ -1,0 +1,13 @@
+{
+  "version": "1.5.3",
+  "releaseDate": "2026-12-19",
+  "notes": "更新の「開いてインストール」押下時に起動・展開プログレスモーダル＆ステップ進捗バーを表示、Windows上書き時のトレイ常駐干渉を解消",
+  "notesEn": "Added live neon installer launch & unpack progress modal with step indicators, plus clean exit handling for Windows NSIS overwrite",
+  "downloads": {
+    "mac-arm64": "RiftDrop-v1.5.3-mac-arm64.dmg",
+    "mac-x64": "RiftDrop-v1.5.3-mac-x64.dmg",
+    "win-x64": "RiftDrop-v1.5.3-win-x64-Setup.exe",
+    "win-x64-exe": "RiftDrop-v1.5.3-win-x64-Setup.exe",
+    "win-x64-zip": "RiftDrop-v1.5.3-win-x64.zip"
+  }
+}
