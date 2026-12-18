@@ -1,0 +1,13 @@
+{
+  "version": "1.5.1",
+  "releaseDate": "2026-12-18",
+  "notes": "Windows版NSISインストーラー(.exe)＋ZIP両出力対応（ICU起動エラー解消）、ConoHa TLS互換対応、Mac両CPU安全ビルド対応",
+  "notesEn": "Added Windows NSIS (.exe) installer + ZIP dual build (fixes ICU launch error), ConoHa TLS compatibility, and sequential dual-arch Mac build",
+  "downloads": {
+    "mac-arm64": "RiftDrop-v1.5.1-mac-arm64.dmg",
+    "mac-x64": "RiftDrop-v1.5.1-mac-x64.dmg",
+    "win-x64": "RiftDrop-v1.5.1-win-x64-Setup.exe",
+    "win-x64-exe": "RiftDrop-v1.5.1-win-x64-Setup.exe",
+    "win-x64-zip": "RiftDrop-v1.5.1-win-x64.zip"
+  }
+}
