@@ -1,0 +1,13 @@
+{
+  "version": "1.5.2",
+  "releaseDate": "2026-12-19",
+  "notes": "Windows 10/11ダウンロード実ファイル検証＆日本語文字化け解消、起動時の黒いコンソール画面完全修正、Mac(Apple Silicon/Intel)両対応",
+  "notesEn": "Fixed Windows 10/11 empty download & Japanese mojibake, eliminated Win10 console popup, full macOS (arm64/x64) & Win 10/11 support",
+  "downloads": {
+    "mac-arm64": "RiftDrop-v1.5.2-mac-arm64.dmg",
+    "mac-x64": "RiftDrop-v1.5.2-mac-x64.dmg",
+    "win-x64": "RiftDrop-v1.5.2-win-x64-Setup.exe",
+    "win-x64-exe": "RiftDrop-v1.5.2-win-x64-Setup.exe",
+    "win-x64-zip": "RiftDrop-v1.5.2-win-x64.zip"
+  }
+}
