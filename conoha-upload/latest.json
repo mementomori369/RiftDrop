@@ -1,0 +1,13 @@
+{
+  "version": "1.5.4",
+  "releaseDate": "2026-12-19",
+  "notes": "Windows 10/11でDLが即失敗・誤完了音が鳴る根本バグ修正（--trim-filenames撤去・-P安全出力・yt-dlp_win非圧縮版採用・動作診断＆ログ機能追加）、Apple Silicon MacのRosetta警告完全解消",
+  "notesEn": "Fixed Windows 10/11 instant-fail download & false completion chime (removed --trim-filenames, -P safe output, unpackaged yt-dlp_win, self-test & debug log), and fixed macOS Apple Silicon Rosetta warning",
+  "downloads": {
+    "mac-arm64": "RiftDrop-v1.5.4-mac-arm64.dmg",
+    "mac-x64": "RiftDrop-v1.5.4-mac-x64.dmg",
+    "win-x64": "RiftDrop-v1.5.4-win-x64-Setup.exe",
+    "win-x64-exe": "RiftDrop-v1.5.4-win-x64-Setup.exe",
+    "win-x64-zip": "RiftDrop-v1.5.4-win-x64.zip"
+  }
+}
